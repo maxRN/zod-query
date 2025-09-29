@@ -1,5 +1,20 @@
 import Image from "next/image";
 
+import * as z from "zod";
+ 
+const User = z.object({
+  name: z.string(),
+});
+ 
+// some untrusted data...
+const input = {name: "myname"};
+ 
+// the parsed result is validated and type safe!
+const data = User.parse(input);
+ 
+// so you can use it with confidence :)
+console.log(data.name);
+
 export default function Home() {
   return (
     <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
